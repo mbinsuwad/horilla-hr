@@ -5,9 +5,9 @@ import multiprocessing
 import os
 
 # Bind settings
-bind = f"0.0.0.0:{os.environ.get('PORT', '8000')}"
+bind = f"0.0.0.0:{os.environ.get('PORT', '8006')}"
 host = "0.0.0.0"
-port = int(os.environ.get("PORT", "8000"))
+port = int(os.environ.get("PORT", "8006"))
 
 # Worker settings
 # `or`, not a get() default: docker-compose.prod.yml passes GUNICORN_WORKERS

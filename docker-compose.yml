@@ -9,7 +9,7 @@ services:
   web:
     build: .
     ports:
-      - "8001:8000"
+      - "8006:8006"
     volumes:
       - .:/app
       - staticfiles:/app/staticfiles
@@ -21,7 +21,7 @@ services:
       - HORILLA_TRUSTED_PROXIES=nginx
       - SECRET_KEY=dev-secret-key-change-in-production
       - ALLOWED_HOSTS=localhost,127.0.0.1,0.0.0.0
-      - CSRF_TRUSTED_ORIGINS=http://localhost:8001,http://0.0.0.0:8001,https://hr.stage.daforlance.com,http://localhost:8000
+      - CSRF_TRUSTED_ORIGINS=http://localhost:8001,http://0.0.0.0:8001,https://hr.stage.daforlance.com,http://localhost:8006
       - DATABASE_URL=postgres://horilla_user:horilla_pass@db:5432/horilla_db
       - DB_INIT_PASSWORD=dev-init-password-change-in-production
       - REDIS_URL=redis://:horilla_pass@redis:6379/0
@@ -31,7 +31,7 @@ services:
       redis:
         condition: service_healthy
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8000/health/"]
+      test: ["CMD", "curl", "-f", "http://localhost:8006/health/"]
       interval: 30s
       timeout: 30s
       # First boot applies every migration and collectstatic before gunicorn
@@ -67,7 +67,7 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
-    # The image's HEALTHCHECK curls localhost:8000/health/, which only the web
+    # The image's HEALTHCHECK curls localhost:8006/health/, which only the web
     # service serves. This container runs run_scheduler and binds no port, so
     # the inherited check can never pass -- it reported "unhealthy" forever,
     # and orchestrators that gate on health would restart-loop it. The prod
